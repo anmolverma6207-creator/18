@@ -1,0 +1,745 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Oro-Care Dental Clinic — Premium Dental Care in Mathura</title>
+<meta name="description" content="Oro-Care Dental Clinic in Mathura offers cosmetic dentistry, implants, orthodontics, root canal therapy and full mouth rehabilitation, led by Dr. Aarav Mehra. Rated 4.9★ from 221+ verified reviews." />
+<meta name="keywords" content="dentist in Mathura, best dental clinic Mathura, dental implants Mathura, cosmetic dentist Mathura, root canal treatment Mathura, Oro-Care Dental Clinic" />
+
+<!-- Open Graph -->
+<meta property="og:title" content="Oro-Care Dental Clinic — Premium Dental Care in Mathura" />
+<meta property="og:description" content="Precision dentistry, quietly extraordinary. Explore cosmetic, restorative and family dental care at Oro-Care, Mathura." />
+<meta property="og:image" content="https://images.unsplash.com/photo-1489278353717-f64c6ee8a4d2?auto=format&fit=crop&w=1200&q=80" />
+<meta property="og:type" content="website" />
+
+<!-- Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,500;0,600;1,500&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet" />
+
+<!-- Tailwind (CDN, config inline) -->
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          ivory: "#FAFAF7",
+          mist: "#EEF1EE",
+          ink: { DEFAULT: "#101615", soft: "#3A4442" },
+          teal: { 50:"#EAF2F0", 100:"#CFE3DE", 400:"#1C6B5A", 600:"#124E42", 800:"#0B3D3A", 900:"#082B28" },
+          gold: { 200:"#EADEB8", 400:"#C7A24A", 600:"#A9832F" },
+        },
+        fontFamily: {
+          display: ["Fraunces", "serif"],
+          body: ["Inter", "sans-serif"],
+          mono: ["IBM Plex Mono", "monospace"],
+        },
+        boxShadow: {
+          premium: "0 20px 60px -20px rgba(11,61,58,0.25)",
+          glass: "0 8px 32px 0 rgba(11,61,58,0.12)",
+        },
+        keyframes: {
+          marquee: { "0%": { transform: "translateX(0)" }, "100%": { transform: "translateX(-50%)" } },
+          pulseRing: { "0%": { transform: "scale(0.9)", opacity: "0.7" }, "100%": { transform: "scale(1.6)", opacity: "0" } },
+        },
+        animation: {
+          marquee: "marquee 32s linear infinite",
+          pulseRing: "pulseRing 2.2s cubic-bezier(0.4,0,0.6,1) infinite",
+        },
+      },
+    },
+  };
+</script>
+
+<!-- GSAP + ScrollTrigger -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+<style>
+  html { scroll-behavior: smooth; }
+  body { background:#FAFAF7; color:#101615; -webkit-font-smoothing:antialiased; }
+  ::selection { background:#0B3D3A; color:#FAFAF7; }
+  .eyebrow { font-family:'IBM Plex Mono',monospace; letter-spacing:.28em; text-transform:uppercase; font-size:.68rem; }
+  .glass { background:rgba(250,250,247,.6); backdrop-filter:blur(20px) saturate(160%); -webkit-backdrop-filter:blur(20px) saturate(160%); border:1px solid rgba(255,255,255,.4); }
+  .glass-dark { background:rgba(11,61,58,.55); backdrop-filter:blur(20px) saturate(160%); border:1px solid rgba(255,255,255,.08); }
+  :focus-visible { outline:2px solid #C7A24A; outline-offset:3px; }
+  .smile-path { fill:none; stroke-linecap:round; }
+  ::-webkit-scrollbar { width:10px; }
+  ::-webkit-scrollbar-track { background:#FAFAF7; }
+  ::-webkit-scrollbar-thumb { background:#C7A24A; border-radius:999px; }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration:.001ms !important; transition-duration:.001ms !important; scroll-behavior:auto !important; }
+  }
+  .reveal { opacity:0; transform:translateY(32px); transition:opacity .9s cubic-bezier(.16,1,.3,1), transform .9s cubic-bezier(.16,1,.3,1); }
+  .reveal.in { opacity:1; transform:translateY(0); }
+  .fade-slide-up { animation:fadeSlideUp .9s cubic-bezier(.16,1,.3,1) both; }
+  @keyframes fadeSlideUp { from{opacity:0; transform:translateY(40px);} to{opacity:1; transform:translateY(0);} }
+  .compare-handle { touch-action:none; }
+  #mobileMenu { transition:transform .4s cubic-bezier(.16,1,.3,1), opacity .4s ease; }
+  details.faq-item summary::-webkit-details-marker { display:none; }
+  details.faq-item[open] .chev { transform:rotate(180deg); }
+</style>
+</head>
+
+<body class="font-body">
+
+<!-- ============================= NAVBAR ============================= -->
+<header id="navbar" class="fixed inset-x-0 top-0 z-40 py-6 transition-all duration-500">
+  <div class="container mx-auto max-w-7xl px-6">
+    <div id="navInner" class="flex items-center justify-between rounded-full px-5 py-3 transition-all duration-500">
+      <a href="#top" class="flex items-baseline gap-2">
+        <span class="font-display text-xl tracking-tight text-teal-800">Oro-Care</span>
+        <span class="eyebrow hidden text-ink-soft sm:inline">Mathura</span>
+      </a>
+
+      <nav class="hidden items-center gap-8 lg:flex">
+        <a href="#services" class="text-sm text-ink-soft hover:text-teal-800 transition-colors">Services</a>
+        <a href="#doctor" class="text-sm text-ink-soft hover:text-teal-800 transition-colors">Doctor</a>
+        <a href="#gallery" class="text-sm text-ink-soft hover:text-teal-800 transition-colors">Smile Gallery</a>
+        <a href="#testimonials" class="text-sm text-ink-soft hover:text-teal-800 transition-colors">Reviews</a>
+        <a href="#faq" class="text-sm text-ink-soft hover:text-teal-800 transition-colors">FAQ</a>
+        <a href="#contact" class="text-sm text-ink-soft hover:text-teal-800 transition-colors">Contact</a>
+      </nav>
+
+      <div class="hidden items-center gap-3 lg:flex">
+        <a href="tel:+919876543210" class="flex items-center gap-2 text-sm text-ink-soft hover:text-teal-800 transition-colors">
+          <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2 3h5l2 5-2.5 1.5a11 11 0 0 0 5 5L13 12l5 2v5a2 2 0 0 1-2 2A16 16 0 0 1 2 5a2 2 0 0 1 2-2z"/></svg>
+          +91 98765 43210
+        </a>
+        <button onclick="openBooking()" class="inline-flex h-12 items-center justify-center rounded-full bg-teal-800 px-7 text-sm font-medium text-ivory shadow-premium transition-all hover:-translate-y-0.5 hover:bg-teal-600">Book Appointment</button>
+      </div>
+
+      <button onclick="toggleMobileMenu(true)" class="rounded-full p-2 text-ink lg:hidden" aria-label="Open menu">
+        <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Mobile Menu -->
+  <div id="mobileMenu" class="fixed inset-0 z-50 flex translate-x-full flex-col bg-teal-800 p-8 text-ivory opacity-0 lg:hidden">
+    <div class="flex items-center justify-between">
+      <span class="font-display text-xl">Oro-Care</span>
+      <button onclick="toggleMobileMenu(false)" aria-label="Close menu">
+        <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <nav class="mt-16 flex flex-1 flex-col gap-6">
+      <a href="#services" onclick="toggleMobileMenu(false)" class="font-display text-3xl">Services</a>
+      <a href="#doctor" onclick="toggleMobileMenu(false)" class="font-display text-3xl">Doctor</a>
+      <a href="#gallery" onclick="toggleMobileMenu(false)" class="font-display text-3xl">Smile Gallery</a>
+      <a href="#testimonials" onclick="toggleMobileMenu(false)" class="font-display text-3xl">Reviews</a>
+      <a href="#faq" onclick="toggleMobileMenu(false)" class="font-display text-3xl">FAQ</a>
+      <a href="#contact" onclick="toggleMobileMenu(false)" class="font-display text-3xl">Contact</a>
+    </nav>
+    <div class="flex flex-col gap-4">
+      <a href="tel:+919876543210" class="flex items-center gap-2 text-sm">
+        <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2 3h5l2 5-2.5 1.5a11 11 0 0 0 5 5L13 12l5 2v5a2 2 0 0 1-2 2A16 16 0 0 1 2 5a2 2 0 0 1 2-2z"/></svg>
+        +91 98765 43210
+      </a>
+      <button onclick="toggleMobileMenu(false); openBooking();" class="inline-flex h-12 items-center justify-center rounded-full bg-gold-400 px-7 text-sm font-medium text-ink">Book Appointment</button>
+    </div>
+  </div>
+</header>
+
+<main>
+<!-- ============================= HERO ============================= -->
+<section id="top" class="relative flex min-h-[100svh] items-center overflow-hidden bg-ivory pt-28">
+  <div class="pointer-events-none absolute inset-0" style="background:radial-gradient(circle at 80% 20%, rgba(199,162,74,.12), transparent 45%), radial-gradient(circle at 10% 80%, rgba(11,61,58,.08), transparent 50%);"></div>
+
+  <div class="container relative mx-auto grid max-w-7xl grid-cols-1 items-center gap-12 px-6 lg:grid-cols-12">
+    <div class="lg:col-span-6">
+      <span class="hero-anim eyebrow mb-6 inline-block text-teal-600">Oro-Care Dental Clinic — Mathura</span>
+      <h1 class="font-display text-balance text-6xl leading-[1.02] text-ink sm:text-7xl lg:text-[5.5rem]">
+        <span class="hero-anim block">Confidence,</span>
+        <span class="hero-anim block">Restored.</span>
+      </h1>
+      <p class="hero-anim mt-8 max-w-md text-lg leading-relaxed text-ink-soft">
+        A quietly extraordinary dental practice in Mathura — precision surgical technique, transparent planning, and a level of comfort built for people who expect more from their care.
+      </p>
+      <div class="hero-anim mt-10 flex flex-wrap items-center gap-4">
+        <button onclick="openBooking()" class="inline-flex h-14 items-center justify-center rounded-full bg-teal-800 px-9 text-base font-medium text-ivory shadow-premium transition-all hover:-translate-y-0.5 hover:bg-teal-600">Book Your Consultation</button>
+        <a href="#services" class="inline-flex h-14 items-center justify-center rounded-full border border-teal-800/30 px-9 text-base font-medium text-teal-800 transition-colors hover:bg-teal-800 hover:text-ivory">Explore Services</a>
+      </div>
+      <div class="hero-anim mt-12 inline-flex items-center gap-4 rounded-2xl glass px-5 py-4">
+        <div class="flex text-gold-400">
+          <svg class="h-4 w-4 fill-current" viewBox="0 0 20 20"><path d="M10 1l2.6 5.9L19 7.6l-4.5 4.2L15.8 18 10 14.8 4.2 18l1.3-6.2L1 7.6l6.4-.7z"/></svg>
+          <svg class="h-4 w-4 fill-current" viewBox="0 0 20 20"><path d="M10 1l2.6 5.9L19 7.6l-4.5 4.2L15.8 18 10 14.8 4.2 18l1.3-6.2L1 7.6l6.4-.7z"/></svg>
+          <svg class="h-4 w-4 fill-current" viewBox="0 0 20 20"><path d="M10 1l2.6 5.9L19 7.6l-4.5 4.2L15.8 18 10 14.8 4.2 18l1.3-6.2L1 7.6l6.4-.7z"/></svg>
+          <svg class="h-4 w-4 fill-current" viewBox="0 0 20 20"><path d="M10 1l2.6 5.9L19 7.6l-4.5 4.2L15.8 18 10 14.8 4.2 18l1.3-6.2L1 7.6l6.4-.7z"/></svg>
+          <svg class="h-4 w-4 fill-current" viewBox="0 0 20 20"><path d="M10 1l2.6 5.9L19 7.6l-4.5 4.2L15.8 18 10 14.8 4.2 18l1.3-6.2L1 7.6l6.4-.7z"/></svg>
+        </div>
+        <div class="h-8 w-px bg-ink/10"></div>
+        <p class="text-sm text-ink"><span class="font-semibold">4.9</span> rating from <span class="font-semibold">221+</span> Google reviews</p>
+      </div>
+    </div>
+
+    <div class="relative lg:col-span-6">
+      <div class="hero-anim relative mx-auto aspect-[4/5] w-full max-w-md overflow-hidden rounded-[2.5rem] shadow-premium">
+        <img src="https://images.unsplash.com/photo-1489278353717-f64c6ee8a4d2?auto=format&fit=crop&w=1200&q=80" alt="Radiant, confident smile — the result of precision dental care" class="h-full w-full object-cover" />
+        <div class="absolute inset-0" style="background:linear-gradient(to top, rgba(8,43,40,.3), transparent 60%);"></div>
+      </div>
+      <div class="hero-anim absolute -left-6 -top-6 hidden aspect-square w-32 overflow-hidden rounded-2xl shadow-premium ring-4 ring-ivory sm:block md:w-40">
+        <img src="https://images.unsplash.com/photo-1677026010083-78ec7f1b84ed?auto=format&fit=crop&w=600&q=80" alt="Close-up of naturally white, healthy teeth" class="h-full w-full object-cover" />
+      </div>
+      <div class="hero-anim absolute -right-4 bottom-10 hidden aspect-[4/3] w-40 overflow-hidden rounded-2xl shadow-premium ring-4 ring-ivory sm:block md:w-48">
+        <img src="https://images.unsplash.com/photo-1643660526741-094639fbe53a?auto=format&fit=crop&w=600&q=80" alt="Modern dental treatment room bathed in soft daylight" class="h-full w-full object-cover" />
+      </div>
+    </div>
+  </div>
+
+  <a href="#services" class="absolute bottom-8 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-2 text-xs text-ink-soft sm:flex">
+    <span class="eyebrow">Scroll</span>
+    <svg class="h-4 w-4 animate-bounce" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 14l-7 7m0 0l-7-7m7 7V3"/></svg>
+  </a>
+</section>
+
+<!-- ============================= GOOGLE REVIEWS MARQUEE ============================= -->
+<section class="border-y border-ink/5 bg-mist/60 py-10">
+  <div class="container mx-auto mb-6 flex max-w-7xl flex-wrap items-center justify-between gap-4 px-6">
+    <div class="flex items-center gap-3">
+      <div class="flex text-gold-400">
+        <svg class="h-4 w-4 fill-current" viewBox="0 0 20 20"><path d="M10 1l2.6 5.9L19 7.6l-4.5 4.2L15.8 18 10 14.8 4.2 18l1.3-6.2L1 7.6l6.4-.7z"/></svg>
+        <svg class="h-4 w-4 fill-current" viewBox="0 0 20 20"><path d="M10 1l2.6 5.9L19 7.6l-4.5 4.2L15.8 18 10 14.8 4.2 18l1.3-6.2L1 7.6l6.4-.7z"/></svg>
+        <svg class="h-4 w-4 fill-current" viewBox="0 0 20 20"><path d="M10 1l2.6 5.9L19 7.6l-4.5 4.2L15.8 18 10 14.8 4.2 18l1.3-6.2L1 7.6l6.4-.7z"/></svg>
+        <svg class="h-4 w-4 fill-current" viewBox="0 0 20 20"><path d="M10 1l2.6 5.9L19 7.6l-4.5 4.2L15.8 18 10 14.8 4.2 18l1.3-6.2L1 7.6l6.4-.7z"/></svg>
+        <svg class="h-4 w-4 fill-current" viewBox="0 0 20 20"><path d="M10 1l2.6 5.9L19 7.6l-4.5 4.2L15.8 18 10 14.8 4.2 18l1.3-6.2L1 7.6l6.4-.7z"/></svg>
+      </div>
+      <p class="text-sm text-ink"><span class="font-semibold">4.9 / 5</span> · 221+ verified Google reviews</p>
+    </div>
+    <a href="https://g.page/orocaredental" target="_blank" rel="noreferrer" class="eyebrow text-teal-600 hover:text-teal-800">Read reviews on Google →</a>
+  </div>
+
+  <div class="group relative overflow-hidden">
+    <div id="marqueeTrack" class="flex w-max animate-marquee gap-6 group-hover:[animation-play-state:paused]"></div>
+  </div>
+</section>
+
+<!-- ============================= SERVICES ============================= -->
+<section id="services" class="relative bg-ivory py-28">
+  <div class="container mx-auto max-w-7xl px-6">
+    <div class="reveal mx-auto max-w-2xl text-center">
+      <span class="eyebrow inline-flex items-center gap-2 rounded-full border border-gold-400/40 bg-gold-200/30 px-4 py-1.5 text-gold-600">What We Treat</span>
+      <h2 class="mt-6 font-display text-4xl text-ink sm:text-5xl">Every treatment, planned like a craft</h2>
+      <p class="mt-5 text-lg text-ink-soft">From a routine cleaning to a full reconstruction — each service is led by the same diagnostic rigor and finished with the same attention to detail.</p>
+    </div>
+
+    <div class="mx-auto mt-10 max-w-xs">
+      <svg viewBox="0 0 600 60" class="w-full h-auto" preserveAspectRatio="none">
+        <path class="smile-path" d="M2 12 C 100 60, 200 60, 300 30 C 400 0, 500 0, 598 40" stroke="#C7A24A" stroke-width="2"/>
+      </svg>
+    </div>
+
+    <div id="servicesGrid" class="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4"></div>
+  </div>
+</section>
+
+<!-- ============================= DOCTOR PROFILE ============================= -->
+<section id="doctor" class="bg-teal-800 py-28 text-ivory">
+  <div class="container mx-auto grid max-w-7xl grid-cols-1 items-center gap-16 px-6 lg:grid-cols-12">
+    <div class="reveal relative lg:col-span-5">
+      <div class="relative mx-auto aspect-[4/5] w-full max-w-sm overflow-hidden rounded-[2rem] shadow-premium">
+        <img src="https://images.unsplash.com/photo-1606811841689-23dfddce3e95?auto=format&fit=crop&w=1000&q=80" alt="Dr. Aarav Mehra — Lead Dental Surgeon, Oro-Care Dental Clinic" class="h-full w-full object-cover" />
+      </div>
+      <div class="absolute -bottom-8 -right-4 hidden aspect-[4/3] w-44 overflow-hidden rounded-2xl shadow-premium ring-4 ring-teal-800 sm:block">
+        <img src="https://images.unsplash.com/photo-1657470179447-0f5aa16daa91?auto=format&fit=crop&w=700&q=80" alt="Lead dental surgeon treating a patient with precision" class="h-full w-full object-cover" />
+      </div>
+    </div>
+
+    <div class="lg:col-span-7">
+      <div class="reveal">
+        <span class="eyebrow inline-flex items-center gap-2 rounded-full border border-gold-400/30 bg-white/5 px-4 py-1.5 text-gold-200">Meet Your Doctor</span>
+        <h2 class="mt-6 font-display text-4xl sm:text-5xl">Dr. Aarav Mehra</h2>
+        <p class="mt-2 text-lg text-teal-100">Founder &amp; Lead Dental Surgeon · BDS, MDS (Prosthodontics &amp; Implantology)</p>
+      </div>
+
+      <div class="reveal mt-8 space-y-4">
+        <p class="max-w-2xl leading-relaxed text-teal-50/90">Dr. Aarav Mehra founded Oro-Care with a simple conviction: that world-class dentistry shouldn't require a flight to another city. After completing his Master's in Prosthodontics and training in advanced implantology, he returned to Mathura to build a clinic that treats precision and comfort as equally non-negotiable.</p>
+        <p class="max-w-2xl leading-relaxed text-teal-50/90">Over 14 years and thousands of smiles later, his approach remains unchanged — a full diagnostic conversation before every treatment, transparent planning, and an obsessive attention to the tiny details that separate good dentistry from forgettable dentistry.</p>
+      </div>
+
+      <div class="reveal mt-10 grid grid-cols-2 gap-6 border-t border-white/10 pt-8 sm:grid-cols-4">
+        <div><p class="font-display text-3xl text-gold-200">14+</p><p class="eyebrow mt-1 text-teal-100/70">Years in Practice</p></div>
+        <div><p class="font-display text-3xl text-gold-200">9,000+</p><p class="eyebrow mt-1 text-teal-100/70">Smiles Treated</p></div>
+        <div><p class="font-display text-3xl text-gold-200">4.9★</p><p class="eyebrow mt-1 text-teal-100/70">Patient Rating</p></div>
+        <div><p class="font-display text-3xl text-gold-200">221+</p><p class="eyebrow mt-1 text-teal-100/70">Verified Reviews</p></div>
+      </div>
+
+      <div class="reveal mt-10">
+        <p class="eyebrow mb-3 flex items-center gap-2 text-teal-100/70">
+          <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M22 10l-10-5L2 10l10 5 10-5zM6 12v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5"/></svg>
+          Credentials
+        </p>
+        <ul class="grid grid-cols-1 gap-2 text-sm text-teal-50/90 sm:grid-cols-2">
+          <li class="flex items-start gap-2"><span class="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-gold-400"></span>Bachelor of Dental Surgery (BDS)</li>
+          <li class="flex items-start gap-2"><span class="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-gold-400"></span>Master of Dental Surgery — Prosthodontics &amp; Implantology (MDS)</li>
+          <li class="flex items-start gap-2"><span class="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-gold-400"></span>Advanced Certification in Guided Implant Surgery</li>
+          <li class="flex items-start gap-2"><span class="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-gold-400"></span>Member, Indian Dental Association</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================= BEFORE / AFTER GALLERY ============================= -->
+<section id="gallery" class="bg-mist/60 py-28">
+  <div class="container mx-auto max-w-7xl px-6">
+    <div class="reveal mx-auto max-w-2xl text-center">
+      <span class="eyebrow inline-flex items-center gap-2 rounded-full border border-gold-400/40 bg-gold-200/30 px-4 py-1.5 text-gold-600">Real Results</span>
+      <h2 class="mt-6 font-display text-4xl text-ink sm:text-5xl">The Smile Gallery</h2>
+      <p class="mt-5 text-lg text-ink-soft">A look at the outcomes we plan for — drag any slider to see the transformation for yourself.</p>
+    </div>
+    <div id="galleryGrid" class="mt-14 grid grid-cols-1 gap-8 md:grid-cols-2"></div>
+    <p class="mt-6 text-center text-xs text-ink-soft">Placeholder photography shown for layout purposes — replace with your own matched before/after clinical photos (see the code comments near <code>GALLERY</code>).</p>
+  </div>
+</section>
+
+<!-- ============================= TESTIMONIALS ============================= -->
+<section id="testimonials" class="bg-ivory py-28">
+  <div class="container mx-auto max-w-7xl px-6">
+    <div class="reveal mx-auto max-w-2xl text-center">
+      <span class="eyebrow inline-flex items-center gap-2 rounded-full border border-gold-400/40 bg-gold-200/30 px-4 py-1.5 text-gold-600">Patient Stories</span>
+      <h2 class="mt-6 font-display text-4xl text-ink sm:text-5xl">221+ reasons to trust the process</h2>
+      <p class="mt-5 text-lg text-ink-soft">A 4.9-star average isn't an accident — it's the outcome of the same careful process, repeated for every patient.</p>
+    </div>
+    <div id="testimonialsGrid" class="mt-14 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3"></div>
+  </div>
+</section>
+
+<!-- ============================= FAQ ============================= -->
+<section id="faq" class="bg-mist/60 py-28">
+  <div class="container mx-auto grid max-w-7xl grid-cols-1 gap-16 px-6 lg:grid-cols-12">
+    <div class="reveal lg:col-span-4">
+      <span class="eyebrow inline-flex items-center gap-2 rounded-full border border-gold-400/40 bg-gold-200/30 px-4 py-1.5 text-gold-600">Good to Know</span>
+      <h2 class="mt-6 font-display text-4xl text-ink sm:text-5xl">Frequently asked questions</h2>
+      <p class="mt-5 max-w-sm text-ink-soft">Can't find what you're looking for? Message us on WhatsApp and we'll answer personally, usually within the hour.</p>
+    </div>
+    <div id="faqList" class="reveal lg:col-span-8"></div>
+  </div>
+</section>
+
+<!-- ============================= CONTACT ============================= -->
+<section id="contact" class="bg-ivory py-28">
+  <div class="container mx-auto grid max-w-7xl grid-cols-1 gap-12 px-6 lg:grid-cols-12">
+    <div class="lg:col-span-5">
+      <div class="reveal">
+        <span class="eyebrow inline-flex items-center gap-2 rounded-full border border-gold-400/40 bg-gold-200/30 px-4 py-1.5 text-gold-600">Get In Touch</span>
+        <h2 class="mt-6 font-display text-4xl text-ink sm:text-5xl">Visit Oro-Care</h2>
+        <p class="mt-5 text-lg text-ink-soft">Walk in, call ahead, or book online — whichever is easiest for you. We keep same-day slots open every day for urgent concerns.</p>
+      </div>
+
+      <div class="reveal mt-8 space-y-4">
+        <div class="flex items-start gap-4 rounded-3xl border border-ink/5 bg-white/80 p-6 shadow-glass">
+          <svg class="mt-0.5 h-5 w-5 shrink-0 text-teal-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
+          <div><p class="text-sm font-semibold text-ink">Address</p><p class="mt-1 text-sm text-ink-soft">Oro-Care Dental Clinic, Near Vrindavan Road, Mathura, Uttar Pradesh 281001</p></div>
+        </div>
+        <div class="flex items-start gap-4 rounded-3xl border border-ink/5 bg-white/80 p-6 shadow-glass">
+          <svg class="mt-0.5 h-5 w-5 shrink-0 text-teal-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2 3h5l2 5-2.5 1.5a11 11 0 0 0 5 5L13 12l5 2v5a2 2 0 0 1-2 2A16 16 0 0 1 2 5a2 2 0 0 1 2-2z"/></svg>
+          <div><p class="text-sm font-semibold text-ink">Phone</p><a href="tel:+919876543210" class="mt-1 block text-sm text-ink-soft hover:text-teal-700">+91 98765 43210</a></div>
+        </div>
+        <div class="flex items-start gap-4 rounded-3xl border border-ink/5 bg-white/80 p-6 shadow-glass">
+          <svg class="mt-0.5 h-5 w-5 shrink-0 text-teal-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4h16v16H4z"/><path stroke-linecap="round" stroke-linejoin="round" d="m4 6 8 7 8-7"/></svg>
+          <div><p class="text-sm font-semibold text-ink">Email</p><a href="mailto:hello@orocaredental.in" class="mt-1 block text-sm text-ink-soft hover:text-teal-700">hello@orocaredental.in</a></div>
+        </div>
+        <div class="flex items-start gap-4 rounded-3xl border border-ink/5 bg-white/80 p-6 shadow-glass">
+          <svg class="mt-0.5 h-5 w-5 shrink-0 text-teal-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path stroke-linecap="round" stroke-linejoin="round" d="M12 7v5l3 3"/></svg>
+          <div>
+            <p class="text-sm font-semibold text-ink">Hours</p>
+            <p class="mt-1 text-sm text-ink-soft">Monday – Saturday: 9:30 AM – 8:00 PM</p>
+            <p class="text-sm text-ink-soft">Sunday: 10:00 AM – 2:00 PM (Emergency only)</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="reveal mt-6 overflow-hidden rounded-3xl border border-ink/5 shadow-glass">
+        <iframe title="Oro-Care Dental Clinic location map" src="https://www.google.com/maps?q=Oro-Care%20Dental%20Clinic%20Mathura&output=embed" width="100%" height="260" style="border:0" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </div>
+    </div>
+
+    <div class="reveal lg:col-span-7">
+      <div class="rounded-3xl border border-ink/5 bg-white shadow-premium">
+        <div class="p-8 sm:p-10">
+          <h3 class="font-display text-2xl text-ink">Request an appointment</h3>
+          <p class="mt-2 text-sm text-ink-soft">Tell us a little about what you need — we'll call to confirm a time that works for you.</p>
+          <form id="contactForm" class="mt-8 space-y-5" onsubmit="return handleAppointmentSubmit(event, 'contactStatus')">
+            <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+              <div>
+                <label class="mb-2 block text-xs font-medium uppercase tracking-widest text-ink-soft">Full name</label>
+                <input required name="name" placeholder="Your name" class="flex h-12 w-full rounded-xl border border-ink/15 bg-white/80 px-4 text-sm text-ink placeholder:text-ink-soft/50 focus-visible:border-teal-600 focus-visible:outline-none" />
+              </div>
+              <div>
+                <label class="mb-2 block text-xs font-medium uppercase tracking-widest text-ink-soft">Phone number</label>
+                <input required name="phone" placeholder="+91 00000 00000" class="flex h-12 w-full rounded-xl border border-ink/15 bg-white/80 px-4 text-sm text-ink placeholder:text-ink-soft/50 focus-visible:border-teal-600 focus-visible:outline-none" />
+              </div>
+            </div>
+            <div>
+              <label class="mb-2 block text-xs font-medium uppercase tracking-widest text-ink-soft">Treatment of interest</label>
+              <select name="service" class="flex h-12 w-full rounded-xl border border-ink/15 bg-white/80 px-4 text-sm text-ink focus-visible:border-teal-600 focus-visible:outline-none">
+                <option value="">Select a treatment</option>
+                <option>Cosmetic Smile Design</option>
+                <option>Dental Implants</option>
+                <option>Orthodontics &amp; Clear Aligners</option>
+                <option>Root Canal Therapy</option>
+                <option>Professional Teeth Whitening</option>
+                <option>Pediatric Dentistry</option>
+                <option>Full Mouth Rehabilitation</option>
+                <option>Emergency Dental Care</option>
+                <option>Not sure yet</option>
+              </select>
+            </div>
+            <div>
+              <label class="mb-2 block text-xs font-medium uppercase tracking-widest text-ink-soft">Anything we should know?</label>
+              <textarea name="message" placeholder="Tell us briefly about your concern" class="flex min-h-[120px] w-full rounded-xl border border-ink/15 bg-white/80 px-4 py-3 text-sm text-ink placeholder:text-ink-soft/50 focus-visible:border-teal-600 focus-visible:outline-none"></textarea>
+            </div>
+            <button type="submit" class="inline-flex h-14 w-full items-center justify-center rounded-full bg-teal-800 px-9 text-base font-medium text-ivory shadow-premium transition-all hover:-translate-y-0.5 hover:bg-teal-600">Request Appointment</button>
+            <p id="contactStatus" class="text-center text-xs text-ink-soft">We'll confirm your slot by phone — no payment required to book.</p>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- ============================= FOOTER ============================= -->
+<footer class="bg-teal-900 pt-20 text-teal-50/80">
+  <div class="container mx-auto max-w-7xl px-6">
+    <div class="grid grid-cols-1 gap-12 pb-14 sm:grid-cols-2 lg:grid-cols-4">
+      <div>
+        <p class="font-display text-2xl text-ivory">Oro-Care</p>
+        <p class="mt-3 max-w-xs text-sm leading-relaxed">Precision dentistry, quietly extraordinary — Mathura's modern dental practice for smiles that last.</p>
+        <div class="mt-6 flex gap-3">
+          <a href="https://instagram.com/orocaredental" target="_blank" rel="noreferrer" class="flex h-10 w-10 items-center justify-center rounded-full border border-white/15 hover:bg-white/10 transition-colors" aria-label="Instagram">
+            <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg>
+          </a>
+          <a href="https://facebook.com/orocaredental" target="_blank" rel="noreferrer" class="flex h-10 w-10 items-center justify-center rounded-full border border-white/15 hover:bg-white/10 transition-colors" aria-label="Facebook">
+            <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+          </a>
+        </div>
+      </div>
+      <div>
+        <p class="eyebrow text-gold-200/80">Explore</p>
+        <ul class="mt-4 space-y-3 text-sm">
+          <li><a href="#services" class="hover:text-ivory">Services</a></li>
+          <li><a href="#doctor" class="hover:text-ivory">Doctor</a></li>
+          <li><a href="#gallery" class="hover:text-ivory">Smile Gallery</a></li>
+          <li><a href="#testimonials" class="hover:text-ivory">Reviews</a></li>
+          <li><a href="#faq" class="hover:text-ivory">FAQ</a></li>
+          <li><a href="#contact" class="hover:text-ivory">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="eyebrow text-gold-200/80">Contact</p>
+        <ul class="mt-4 space-y-3 text-sm">
+          <li class="flex items-start gap-2">Oro-Care Dental Clinic, Near Vrindavan Road, Mathura, Uttar Pradesh 281001</li>
+          <li><a href="tel:+919876543210">+91 98765 43210</a></li>
+          <li><a href="mailto:hello@orocaredental.in">hello@orocaredental.in</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="eyebrow text-gold-200/80">Hours</p>
+        <ul class="mt-4 space-y-3 text-sm">
+          <li><span class="block text-ivory/90">Monday – Saturday</span>9:30 AM – 8:00 PM</li>
+          <li><span class="block text-ivory/90">Sunday</span>10:00 AM – 2:00 PM (Emergency only)</li>
+        </ul>
+      </div>
+    </div>
+    <div class="opacity-40">
+      <svg viewBox="0 0 600 60" class="w-full h-auto"><path d="M2 12 C 100 60, 200 60, 300 30 C 400 0, 500 0, 598 40" fill="none" stroke="#EADEB8" stroke-width="2" stroke-linecap="round"/></svg>
+    </div>
+    <div class="flex flex-col items-center justify-between gap-4 py-8 text-xs text-teal-100/60 sm:flex-row">
+      <p>© <span id="year"></span> Oro-Care Dental Clinic. All rights reserved.</p>
+      <p>Designed for a practice that treats every detail like it matters.</p>
+    </div>
+  </div>
+</footer>
+
+<!-- ============================= STICKY MOBILE CTA ============================= -->
+<div id="stickyCTA" class="fixed inset-x-0 bottom-0 z-30 translate-y-full border-t border-ink/5 glass px-4 py-3 opacity-0 transition-all duration-500 lg:hidden">
+  <div class="flex items-center gap-3">
+    <a href="tel:+919876543210" class="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-teal-800/20 text-teal-800" aria-label="Call the clinic">
+      <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2 3h5l2 5-2.5 1.5a11 11 0 0 0 5 5L13 12l5 2v5a2 2 0 0 1-2 2A16 16 0 0 1 2 5a2 2 0 0 1 2-2z"/></svg>
+    </a>
+    <button onclick="openBooking()" class="inline-flex h-12 w-full items-center justify-center gap-2 rounded-full bg-teal-800 text-sm font-medium text-ivory shadow-premium">
+      <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3M3 11h18M5 5h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"/><path stroke-linecap="round" stroke-linejoin="round" d="M12 15v4m-2-2h4"/></svg>
+      Book Appointment
+    </button>
+  </div>
+</div>
+
+<!-- ============================= WHATSAPP FLOAT ============================= -->
+<a href="https://wa.me/919876543210?text=Hi%20Oro-Care%2C%20I%27d%20like%20to%20know%20more%20about%20booking%20an%20appointment." target="_blank" rel="noreferrer" aria-label="Chat with us on WhatsApp" class="group fixed bottom-24 right-5 z-30 flex h-14 w-14 items-center justify-center rounded-full bg-[#25D366] text-white shadow-premium transition-transform hover:scale-105 lg:bottom-8">
+  <span class="absolute inset-0 rounded-full bg-[#25D366] opacity-60 animate-pulseRing"></span>
+  <svg viewBox="0 0 32 32" class="relative h-7 w-7 fill-current"><path d="M16.001 3C9.373 3 4 8.373 4 15c0 2.386.697 4.61 1.902 6.482L4 29l7.702-1.877A11.94 11.94 0 0 0 16.001 27C22.63 27 28 21.627 28 15S22.63 3 16.001 3Zm0 21.818a9.77 9.77 0 0 1-4.98-1.362l-.357-.212-4.573 1.115 1.13-4.457-.234-.372A9.77 9.77 0 0 1 5.545 15c0-5.78 4.676-10.455 10.456-10.455 5.779 0 10.454 4.676 10.454 10.455 0 5.779-4.675 10.455-10.454 10.455Zm5.735-7.83c-.31-.155-1.837-.906-2.122-1.01-.285-.104-.492-.155-.699.156-.207.31-.803 1.009-.984 1.216-.181.207-.362.233-.672.078-.31-.155-1.31-.483-2.495-1.54-.922-.822-1.545-1.837-1.726-2.147-.181-.31-.02-.478.136-.632.14-.14.31-.362.465-.543.155-.181.207-.31.31-.517.104-.207.052-.388-.026-.543-.078-.155-.698-1.684-.957-2.305-.252-.606-.508-.524-.698-.534-.181-.008-.388-.01-.595-.01-.207 0-.543.078-.828.388-.285.31-1.09 1.065-1.09 2.596 0 1.531 1.116 3.011 1.271 3.218.155.207 2.196 3.354 5.322 4.703.744.321 1.325.513 1.777.657.746.237 1.425.204 1.962.124.599-.09 1.837-.751 2.096-1.476.259-.725.259-1.346.181-1.476-.078-.13-.285-.207-.596-.362Z"/></svg>
+</a>
+
+<!-- ============================= BOOKING MODAL ============================= -->
+<div id="bookingOverlay" class="pointer-events-none fixed inset-0 z-50 bg-ink/60 opacity-0 backdrop-blur-sm transition-opacity duration-300" onclick="closeBooking()"></div>
+<div id="bookingModal" class="pointer-events-none fixed left-1/2 top-1/2 z-50 w-[92vw] max-w-lg -translate-x-1/2 -translate-y-1/2 scale-95 rounded-3xl glass p-8 opacity-0 shadow-premium transition-all duration-300 max-h-[88vh] overflow-y-auto">
+  <button onclick="closeBooking()" class="absolute right-6 top-6 rounded-full p-2 text-ink-soft hover:bg-ink/5 hover:text-ink" aria-label="Close">
+    <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+  </button>
+  <div class="mb-6 text-left">
+    <h3 class="font-display text-2xl md:text-3xl text-ink">Book Your Appointment</h3>
+    <p class="mt-2 text-sm text-ink-soft">Share a few details and our team will confirm your slot by phone.</p>
+  </div>
+  <form id="modalForm" class="space-y-4" onsubmit="return handleAppointmentSubmit(event, 'modalStatus')">
+    <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+      <div>
+        <label class="mb-2 block text-xs font-medium uppercase tracking-widest text-ink-soft">Full name</label>
+        <input required name="name" placeholder="Your name" class="flex h-12 w-full rounded-xl border border-ink/15 bg-white/80 px-4 text-sm text-ink placeholder:text-ink-soft/50 focus-visible:border-teal-600 focus-visible:outline-none" />
+      </div>
+      <div>
+        <label class="mb-2 block text-xs font-medium uppercase tracking-widest text-ink-soft">Phone number</label>
+        <input required name="phone" placeholder="+91 00000 00000" class="flex h-12 w-full rounded-xl border border-ink/15 bg-white/80 px-4 text-sm text-ink placeholder:text-ink-soft/50 focus-visible:border-teal-600 focus-visible:outline-none" />
+      </div>
+    </div>
+    <div>
+      <label class="mb-2 block text-xs font-medium uppercase tracking-widest text-ink-soft">Treatment of interest</label>
+      <select name="service" class="flex h-12 w-full rounded-xl border border-ink/15 bg-white/80 px-4 text-sm text-ink focus-visible:border-teal-600 focus-visible:outline-none">
+        <option value="">Select a treatment</option>
+        <option>Cosmetic Smile Design</option>
+        <option>Dental Implants</option>
+        <option>Orthodontics &amp; Clear Aligners</option>
+        <option>Root Canal Therapy</option>
+        <option>Professional Teeth Whitening</option>
+        <option>Pediatric Dentistry</option>
+        <option>Full Mouth Rehabilitation</option>
+        <option>Emergency Dental Care</option>
+        <option>Not sure yet</option>
+      </select>
+    </div>
+    <div>
+      <label class="mb-2 block text-xs font-medium uppercase tracking-widest text-ink-soft">Anything we should know?</label>
+      <textarea name="message" placeholder="Tell us briefly about your concern" class="flex min-h-[100px] w-full rounded-xl border border-ink/15 bg-white/80 px-4 py-3 text-sm text-ink placeholder:text-ink-soft/50 focus-visible:border-teal-600 focus-visible:outline-none"></textarea>
+    </div>
+    <button type="submit" class="inline-flex h-14 w-full items-center justify-center rounded-full bg-teal-800 px-9 text-base font-medium text-ivory shadow-premium transition-all hover:-translate-y-0.5 hover:bg-teal-600">Request Appointment</button>
+    <p id="modalStatus" class="text-center text-xs text-ink-soft">We'll confirm your slot by phone — no payment required to book.</p>
+  </form>
+</div>
+
+<script>
+/* ─────────────────────────────────────────────────────────────────────
+   CONTENT DATA — edit copy here. Everything below renders dynamically.
+───────────────────────────────────────────────────────────────────── */
+const SERVICES = [
+  { title:"Cosmetic Smile Design", eyebrow:"Aesthetic Dentistry", desc:"A fully customized blueprint for your smile — porcelain veneers, contouring and whitening planned together, not in isolation.", tags:["Digital smile preview","Porcelain veneers","Gum contouring"], img:"photo-1562337404-3044c84ac061" },
+  { title:"Dental Implants", eyebrow:"Restorative Dentistry", desc:"Titanium and zirconia implants placed with guided precision for a replacement tooth that looks, bites and lasts like your own.", tags:["Guided implant surgery","Single-visit options","Lifetime-focused planning"], img:"photo-1643660527098-559f89e45a92" },
+  { title:"Orthodontics & Clear Aligners", eyebrow:"Alignment", desc:"Invisible, removable aligners and modern braces for adults and teens who want a straighter bite without announcing it.", tags:["Clear aligner therapy","Ceramic & metal braces","Bite correction"], img:"photo-1611695434369-a8f5d76ceb7b" },
+  { title:"Root Canal Therapy", eyebrow:"Endodontics", desc:"Microscope-assisted root canal treatment that's genuinely comfortable — most describe it as no different from a filling.", tags:["Rotary endodontics","Single-sitting RCT","Pain-managed protocol"], img:"photo-1654373535457-383a0a4d00f9" },
+  { title:"Professional Teeth Whitening", eyebrow:"Aesthetic Dentistry", desc:"Clinically supervised whitening that lifts years of stains safely, with shade-matched, natural-looking results.", tags:["In-chair laser whitening","Take-home kits","Sensitivity-safe formula"], img:"photo-1609840113929-b130355987e1" },
+  { title:"Pediatric Dentistry", eyebrow:"Family Care", desc:"A calm, unhurried approach built specifically for children — a good first dental experience shapes the next fifty years.", tags:["Child-friendly rooms","Preventive sealants","Habit & growth guidance"], img:"photo-1580489944761-15a19d654956" },
+  { title:"Full Mouth Rehabilitation", eyebrow:"Restorative Dentistry", desc:"For complex cases — years of wear, missing teeth, or failed old dentistry — a complete, staged reconstruction.", tags:["Bite reconstruction","Crown & bridge work","Combination implant cases"], img:"photo-1567516364473-233c4b6fcfbe" },
+  { title:"Emergency Dental Care", eyebrow:"Same-Day Care", desc:"Sudden pain, a broken tooth, a dislodged crown — same-day appointments so you're never left waiting in discomfort.", tags:["Same-day slots","After-hours WhatsApp triage","Pain-first protocol"], img:"photo-1663182234283-28941e7612da" },
+];
+
+const GALLERY = [
+  { label:"Smile Makeover", before:"photo-1548382131-e0ebb1f0cdea", after:"photo-1489278353717-f64c6ee8a4d2" },
+  { label:"Full Ceramic Veneers", before:"photo-1567516364473-233c4b6fcfbe", after:"photo-1609840113929-b130355987e1" },
+  { label:"Implant-Supported Restoration", before:"photo-1663182234283-28941e7612da", after:"photo-1562337404-3044c84ac061" },
+  { label:"Clear Aligner Journey", before:"photo-1654373535457-383a0a4d00f9", after:"photo-1611695434369-a8f5d76ceb7b" },
+];
+
+const TESTIMONIALS = [
+  { name:"Ananya Raghunathan", result:"Smile Makeover, 6 veneers", quote:"I put off fixing my smile for years because I assumed it meant a dozen uncomfortable visits. Dr. Mehra mapped the entire thing out before we started, and every step went exactly as planned.", img:"photo-1580489944761-15a19d654956" },
+  { name:"Priya Malhotra", result:"Root Canal Therapy", quote:"Genuinely painless — I was expecting the worst based on stories from friends. The clinic itself feels more like a boutique hotel than a dental office.", img:"photo-1567516364473-233c4b6fcfbe" },
+  { name:"Kavita Sharma", result:"Dental Implant", quote:"Three years of avoiding a gap in my smile, gone in one focused visit. The follow-up care afterward was more thorough than I've had from any doctor.", img:"photo-1611695434369-a8f5d76ceb7b" },
+  { name:"Neha Gupta", result:"Clear Aligners, 11 months", quote:"My aligner check-ins were fast, precise, and never felt rushed. Watching the projected outcome match the final result exactly built real trust.", img:"photo-1562337404-3044c84ac061" },
+  { name:"Simran Kaur", result:"Pediatric Care for daughter, age 7", quote:"My daughter used to cry before every dental visit. She now asks when she gets to go back to 'the tooth clinic.'", img:"photo-1609840113929-b130355987e1" },
+  { name:"Riya Tiwari", result:"Full Mouth Rehabilitation", quote:"A complicated case that two other clinics didn't want to take on. Oro-Care staged it over four months and it feels — and looks — completely natural.", img:"photo-1548382131-e0ebb1f0cdea" },
+];
+
+const FAQS = [
+  { q:"How far in advance should I book an appointment?", a:"For routine check-ups and cleanings, 2–3 days' notice is usually enough. For cosmetic consultations or complex treatment planning, we recommend booking 5–7 days ahead. Emergency and same-day slots are held open every day." },
+  { q:"Do you offer painless or minimally invasive treatment options?", a:"Yes. We use rotary endodontics for root canals, digital anesthesia delivery for more comfortable numbing, and guided surgical protocols for implants." },
+  { q:"What should I bring to my first visit?", a:"Any previous dental records or X-rays if you have them, a list of current medications, and your ID for registration." },
+  { q:"Do you accept dental insurance or offer payment plans?", a:"We work with most major insurance providers and also offer structured, interest-free payment plans for larger treatments like implants or full mouth rehabilitation." },
+  { q:"Is emergency dental care available outside clinic hours?", a:"Yes. Message us on WhatsApp any time and our on-call protocol will guide you through immediate pain management and, if needed, arrange a same-day appointment." },
+  { q:"How long does a smile makeover typically take?", a:"A whitening-and-contouring refresh can be completed in a single visit. Veneer-based makeovers typically span 2–3 visits over 10–14 days." },
+];
+
+function img(id, w=1200){ return `https://images.unsplash.com/${id}?auto=format&fit=crop&w=${w}&q=80`; }
+const starSvg = `<svg class="h-3.5 w-3.5 fill-current" viewBox="0 0 20 20"><path d="M10 1l2.6 5.9L19 7.6l-4.5 4.2L15.8 18 10 14.8 4.2 18l1.3-6.2L1 7.6l6.4-.7z"/></svg>`;
+
+/* ─────────────────────────────────────────────────────────────────────
+   RENDER
+───────────────────────────────────────────────────────────────────── */
+document.getElementById('year').textContent = new Date().getFullYear();
+
+document.getElementById('servicesGrid').innerHTML = SERVICES.map(s => `
+  <a href="#contact" class="group relative flex h-full flex-col overflow-hidden rounded-3xl border border-ink/5 bg-white shadow-glass transition-all duration-500 hover:-translate-y-2 hover:shadow-premium reveal">
+    <div class="relative aspect-[4/5] w-full overflow-hidden">
+      <img src="${img(s.img,900)}" alt="${s.title}" class="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
+      <div class="absolute inset-0" style="background:linear-gradient(to top, rgba(16,22,21,.7), transparent 60%);"></div>
+      <span class="eyebrow absolute left-4 top-4 rounded-full bg-ivory/90 px-3 py-1 text-teal-800">${s.eyebrow}</span>
+    </div>
+    <div class="flex flex-1 flex-col p-6">
+      <h3 class="font-display text-xl text-ink">${s.title}</h3>
+      <p class="mt-3 flex-1 text-sm leading-relaxed text-ink-soft">${s.desc}</p>
+      <ul class="mt-4 space-y-1.5">
+        ${s.tags.map(t => `<li class="flex items-center gap-2 text-xs text-ink-soft"><svg class="h-3.5 w-3.5 shrink-0 text-teal-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M20 6 9 17l-5-5"/></svg>${t}</li>`).join('')}
+      </ul>
+      <span class="mt-5 inline-flex items-center gap-1 text-sm font-medium text-teal-800">Learn more
+        <svg class="h-4 w-4 transition-transform group-hover:translate-x-1 group-hover:-translate-y-1" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 17 17 7M7 7h10v10"/></svg>
+      </span>
+    </div>
+  </a>
+`).join('');
+
+document.getElementById('galleryGrid').innerHTML = GALLERY.map((g,i) => `
+  <div class="reveal overflow-hidden rounded-3xl border border-ink/5 shadow-glass">
+    <div class="compare relative aspect-[4/5] w-full cursor-ew-resize select-none overflow-hidden" data-index="${i}">
+      <img src="${img(g.after)}" alt="After — ${g.label}" class="pointer-events-none h-full w-full object-cover" />
+      <div class="compare-mask absolute inset-0 overflow-hidden" style="width:50%;">
+        <img src="${img(g.before)}" alt="Before — ${g.label}" class="pointer-events-none h-full w-full object-cover" style="width:${document.body.clientWidth || 1000}px; max-width:none;" />
+        <span class="eyebrow absolute left-4 top-4 rounded-full bg-ink/70 px-3 py-1 text-ivory">Before</span>
+      </div>
+      <span class="eyebrow absolute right-4 top-4 rounded-full bg-gold-400 px-3 py-1 text-ink">After</span>
+      <div class="compare-handle absolute inset-y-0 z-10 w-0.5 bg-ivory" style="left:50%;">
+        <div class="absolute top-1/2 flex h-10 w-10 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-ivory text-ink shadow-premium">
+          <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7 4 12l4 5M16 7l4 5-4 5"/></svg>
+        </div>
+      </div>
+    </div>
+    <div class="bg-white p-5">
+      <p class="font-display text-lg text-ink">${g.label}</p>
+      <p class="mt-1 text-xs text-ink-soft">Drag the divider to compare — replace with your own matched clinical photography.</p>
+    </div>
+  </div>
+`).join('');
+
+document.getElementById('testimonialsGrid').innerHTML = TESTIMONIALS.map(t => `
+  <div class="reveal flex h-full flex-col rounded-3xl border border-ink/5 bg-white p-8 shadow-glass">
+    <svg class="h-7 w-7 text-gold-400" fill="currentColor" viewBox="0 0 24 24"><path d="M7 7h4v6H8c0 2-1 3-3 3v2c4 0 6-2 6-6V7Zm10 0h4v6h-3c0 2-1 3-3 3v2c4 0 6-2 6-6V7Z"/></svg>
+    <div class="my-3 flex text-gold-400">${starSvg.repeat(5)}</div>
+    <p class="flex-1 text-sm leading-relaxed text-ink-soft">"${t.quote}"</p>
+    <div class="mt-6 flex items-center gap-3 border-t border-ink/5 pt-5">
+      <div class="relative h-11 w-11 overflow-hidden rounded-full"><img src="${img(t.img,200)}" alt="${t.name}" class="h-full w-full object-cover" /></div>
+      <div><p class="text-sm font-semibold text-ink">${t.name}</p><p class="text-xs text-ink-soft">${t.result}</p></div>
+    </div>
+  </div>
+`).join('');
+
+document.getElementById('faqList').innerHTML = `<div class="divide-y divide-ink/10">` + FAQS.map((f,i) => `
+  <details class="faq-item group py-1" ${i===0 ? 'open' : ''}>
+    <summary class="flex cursor-pointer list-none items-center justify-between py-6 font-display text-lg text-ink transition-colors hover:text-teal-600">
+      ${f.q}
+      <svg class="chev h-5 w-5 shrink-0 text-gold-600 transition-transform duration-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="m6 9 6 6 6-6"/></svg>
+    </summary>
+    <p class="pb-6 pr-8 text-sm leading-relaxed text-ink-soft">${f.a}</p>
+  </details>
+`).join('') + `</div>`;
+
+document.getElementById('marqueeTrack').innerHTML = Array(2).fill(TESTIMONIALS).flat().map(t => `
+  <div class="w-80 shrink-0 rounded-2xl border border-ink/5 bg-white/80 p-6 shadow-glass">
+    <div class="mb-3 flex text-gold-400">${starSvg.repeat(5)}</div>
+    <p class="text-sm leading-relaxed text-ink-soft">"${t.quote.split('.')[0]}."</p>
+    <p class="mt-3 text-xs font-semibold text-ink">${t.name} <span class="font-normal text-ink-soft">· ${t.result}</span></p>
+  </div>
+`).join('');
+
+/* ─────────────────────────────────────────────────────────────────────
+   INTERACTIVITY
+───────────────────────────────────────────────────────────────────── */
+// Navbar glass-on-scroll + sticky CTA reveal
+const navInner = document.getElementById('navInner');
+const stickyCTA = document.getElementById('stickyCTA');
+window.addEventListener('scroll', () => {
+  if (window.scrollY > 24) navInner.classList.add('glass','shadow-glass');
+  else navInner.classList.remove('glass','shadow-glass');
+
+  if (window.scrollY > 640) {
+    stickyCTA.classList.remove('translate-y-full','opacity-0');
+  } else {
+    stickyCTA.classList.add('translate-y-full','opacity-0');
+  }
+}, { passive:true });
+
+// Mobile menu
+function toggleMobileMenu(open){
+  const menu = document.getElementById('mobileMenu');
+  if(open){ menu.classList.remove('translate-x-full','opacity-0'); }
+  else { menu.classList.add('translate-x-full','opacity-0'); }
+}
+
+// Booking modal
+function openBooking(){
+  document.getElementById('bookingOverlay').classList.remove('pointer-events-none','opacity-0');
+  document.getElementById('bookingModal').classList.remove('pointer-events-none','opacity-0','scale-95');
+  document.body.style.overflow = 'hidden';
+}
+function closeBooking(){
+  document.getElementById('bookingOverlay').classList.add('pointer-events-none','opacity-0');
+  document.getElementById('bookingModal').classList.add('pointer-events-none','opacity-0','scale-95');
+  document.body.style.overflow = '';
+}
+document.addEventListener('keydown', (e) => { if(e.key === 'Escape') closeBooking(); });
+
+// Appointment form handler — replace with your real backend/email/CRM call.
+function handleAppointmentSubmit(e, statusId){
+  e.preventDefault();
+  const status = document.getElementById(statusId);
+  const data = Object.fromEntries(new FormData(e.target).entries());
+  console.log('Appointment request:', data);
+  status.textContent = "Thank you — we'll call you shortly to confirm your slot.";
+  status.classList.add('text-teal-700','font-medium');
+  e.target.reset();
+  setTimeout(() => { if(statusId === 'modalStatus') closeBooking(); }, 1600);
+  return false;
+}
+
+// Before/after compare sliders
+document.querySelectorAll('.compare').forEach(el => {
+  const mask = el.querySelector('.compare-mask');
+  const handle = el.querySelector('.compare-handle');
+  function setPos(clientX){
+    const rect = el.getBoundingClientRect();
+    let ratio = ((clientX - rect.left) / rect.width) * 100;
+    ratio = Math.min(100, Math.max(0, ratio));
+    mask.style.width = ratio + '%';
+    handle.style.left = ratio + '%';
+  }
+  el.addEventListener('mousedown', (e) => setPos(e.clientX));
+  el.addEventListener('mousemove', (e) => { if(e.buttons === 1) setPos(e.clientX); });
+  el.addEventListener('touchstart', (e) => setPos(e.touches[0].clientX));
+  el.addEventListener('touchmove', (e) => setPos(e.touches[0].clientX));
+});
+// Fix before-image width to container width (so object-cover math holds inside the clipped mask)
+function fixCompareWidths(){
+  document.querySelectorAll('.compare').forEach(el => {
+    const w = el.clientWidth;
+    const img = el.querySelector('.compare-mask img');
+    if (img) img.style.width = w + 'px';
+  });
+}
+window.addEventListener('resize', fixCompareWidths);
+window.addEventListener('load', fixCompareWidths);
+
+// Scroll reveal (IntersectionObserver)
+const io = new IntersectionObserver((entries) => {
+  entries.forEach(entry => { if(entry.isIntersecting){ entry.target.classList.add('in'); io.unobserve(entry.target); } });
+}, { threshold: 0.15, rootMargin: '-10% 0px -10% 0px' });
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+// Hero entrance (GSAP)
+window.addEventListener('DOMContentLoaded', () => {
+  if (window.gsap) {
+    gsap.set('.hero-anim', { opacity: 0, y: 28 });
+    gsap.to('.hero-anim', { opacity: 1, y: 0, duration: 0.9, ease: 'expo.out', stagger: 0.09, delay: 0.1 });
+
+    gsap.registerPlugin(ScrollTrigger);
+    document.querySelectorAll('.smile-path').forEach(path => {
+      const length = path.getTotalLength();
+      gsap.set(path, { strokeDasharray: length, strokeDashoffset: length });
+      gsap.to(path, {
+        strokeDashoffset: 0,
+        ease: 'none',
+        scrollTrigger: { trigger: path, start: 'top 85%', end: 'bottom 60%', scrub: 0.6 },
+      });
+    });
+  }
+});
+</script>
+</body>
+</html>
